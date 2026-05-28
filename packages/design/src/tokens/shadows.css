@@ -1,0 +1,123 @@
+/*  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  @ag/design — Shadow Tokens
+ *  Multi-layer shadow system (contact · mid · ambient) × 5 elevations
+ *  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* ── Shadow color (tinted with brand) ──────────────────────────────── */
+  --shadow-color:       oklch(0.18 0.014 264 / 0.12);
+  --shadow-color-mid:   oklch(0.18 0.014 264 / 0.08);
+  --shadow-color-ambient: oklch(0.18 0.014 264 / 0.05);
+
+  /* ── xs — Subtle (buttons, inputs) ─────────────────────────────────── */
+  --shadow-xs:
+    0 1px 2px 0 var(--shadow-color),
+    0 0px 1px 0 var(--shadow-color-mid);
+
+  /* ── sm — Low (cards resting) ──────────────────────────────────────── */
+  --shadow-sm:
+    0 1px 3px 0   var(--shadow-color),
+    0 2px 6px 0   var(--shadow-color-mid),
+    0 0px 1px 0   var(--shadow-color-ambient);
+
+  /* ── md — Mid (dropdowns, popovers) ────────────────────────────────── */
+  --shadow-md:
+    0 2px 4px -1px  var(--shadow-color),
+    0 6px 12px -2px var(--shadow-color-mid),
+    0 0px 2px 0     var(--shadow-color-ambient);
+
+  /* ── lg — High (modals, dialogs) ───────────────────────────────────── */
+  --shadow-lg:
+    0 4px 6px -2px   var(--shadow-color),
+    0 12px 24px -4px var(--shadow-color-mid),
+    0 0px 3px 0      var(--shadow-color-ambient);
+
+  /* ── xl — Highest (toasts, floating) ───────────────────────────────── */
+  --shadow-xl:
+    0 8px 10px -4px   var(--shadow-color),
+    0 24px 48px -8px  var(--shadow-color-mid),
+    0 0px 4px 0       var(--shadow-color-ambient);
+
+  /* ── Brand-tinted variants ─────────────────────────────────────────── */
+  --shadow-brand-sm:
+    0 1px 3px 0   oklch(0.40 0.12 264 / 0.18),
+    0 2px 8px 0   oklch(0.40 0.12 264 / 0.12),
+    0 0px 1px 0   oklch(0.40 0.12 264 / 0.06);
+
+  --shadow-brand-md:
+    0 2px 4px -1px  oklch(0.40 0.12 264 / 0.22),
+    0 8px 16px -2px oklch(0.40 0.12 264 / 0.15),
+    0 0px 2px 0     oklch(0.40 0.12 264 / 0.08);
+
+  --shadow-brand-lg:
+    0 4px 6px -2px   oklch(0.40 0.12 264 / 0.25),
+    0 16px 32px -4px oklch(0.40 0.12 264 / 0.18),
+    0 0px 3px 0      oklch(0.40 0.12 264 / 0.10);
+
+  /* ── Inner shadow for pressed states ───────────────────────────────── */
+  --shadow-inset:
+    inset 0 2px 4px 0 oklch(0.18 0.014 264 / 0.10);
+}
+
+/* ── Dark mode: reduced shadows + subtle ring ────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shadow-color:         oklch(0 0 0 / 0.30);
+    --shadow-color-mid:     oklch(0 0 0 / 0.20);
+    --shadow-color-ambient: oklch(0 0 0 / 0.12);
+
+    --shadow-xs:
+      0 1px 2px 0 var(--shadow-color),
+      0 0px 0px 1px oklch(1 0 0 / 0.05);
+
+    --shadow-sm:
+      0 1px 3px 0   var(--shadow-color),
+      0 2px 6px 0   var(--shadow-color-mid),
+      0 0px 0px 1px oklch(1 0 0 / 0.05);
+
+    --shadow-md:
+      0 2px 4px -1px  var(--shadow-color),
+      0 6px 12px -2px var(--shadow-color-mid),
+      0 0px 0px 1px   oklch(1 0 0 / 0.06);
+
+    --shadow-lg:
+      0 4px 6px -2px   var(--shadow-color),
+      0 12px 24px -4px var(--shadow-color-mid),
+      0 0px 0px 1px    oklch(1 0 0 / 0.07);
+
+    --shadow-xl:
+      0 8px 10px -4px   var(--shadow-color),
+      0 24px 48px -8px  var(--shadow-color-mid),
+      0 0px 0px 1px     oklch(1 0 0 / 0.08);
+  }
+}
+
+[data-theme="dark"] {
+  --shadow-color:         oklch(0 0 0 / 0.30);
+  --shadow-color-mid:     oklch(0 0 0 / 0.20);
+  --shadow-color-ambient: oklch(0 0 0 / 0.12);
+
+  --shadow-xs:
+    0 1px 2px 0 var(--shadow-color),
+    0 0px 0px 1px oklch(1 0 0 / 0.05);
+
+  --shadow-sm:
+    0 1px 3px 0   var(--shadow-color),
+    0 2px 6px 0   var(--shadow-color-mid),
+    0 0px 0px 1px oklch(1 0 0 / 0.05);
+
+  --shadow-md:
+    0 2px 4px -1px  var(--shadow-color),
+    0 6px 12px -2px var(--shadow-color-mid),
+    0 0px 0px 1px   oklch(1 0 0 / 0.06);
+
+  --shadow-lg:
+    0 4px 6px -2px   var(--shadow-color),
+    0 12px 24px -4px var(--shadow-color-mid),
+    0 0px 0px 1px    oklch(1 0 0 / 0.07);
+
+  --shadow-xl:
+    0 8px 10px -4px   var(--shadow-color),
+    0 24px 48px -8px  var(--shadow-color-mid),
+    0 0px 0px 1px     oklch(1 0 0 / 0.08);
+}

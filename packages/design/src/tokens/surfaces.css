@@ -1,0 +1,84 @@
+/*  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  @ag/design — Surface Tokens
+ *  M3-inspired tonal surface containers
+ *  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* ── Tonal surface scale — Light mode ──────────────────────────────── *
+   *  Each level mixes brand color into neutral base for tonal elevation. */
+  --surface-lowest:  oklch(0.99  0.003 264);
+  --surface-low:     oklch(0.97  0.005 264);
+  --surface-mid:     oklch(0.95  0.007 264);
+  --surface-high:    oklch(0.93  0.009 264);
+  --surface-highest: oklch(0.91  0.011 264);
+
+  /* ── Semantic surface aliases — Light mode ─────────────────────────── */
+  --surface-card:    var(--surface-low);
+  --surface-modal:   var(--surface-lowest);
+  --surface-sidebar: var(--surface-mid);
+  --surface-popover: var(--surface-lowest);
+  --surface-input:   var(--surface-lowest);
+  --surface-hover:   var(--surface-high);
+  --surface-pressed: var(--surface-highest);
+
+  /* ── On-surface foregrounds ────────────────────────────────────────── */
+  --on-surface-high:   oklch(0.15 0.012 264);
+  --on-surface-mid:    oklch(0.35 0.010 264);
+  --on-surface-low:    oklch(0.55 0.008 264);
+  --on-surface-lowest: oklch(0.70 0.006 264);
+
+  /* ── Container surface (for primary accent regions) ────────────────── */
+  --surface-primary-container:    oklch(from var(--color-brand) 0.90 0.06 h);
+  --on-surface-primary-container: oklch(from var(--color-brand) 0.25 0.10 h);
+}
+
+/* ── Dark mode tonal surfaces ────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-lowest:  oklch(0.10  0.008 264);
+    --surface-low:     oklch(0.13  0.010 264);
+    --surface-mid:     oklch(0.16  0.012 264);
+    --surface-high:    oklch(0.19  0.014 264);
+    --surface-highest: oklch(0.22  0.016 264);
+
+    --on-surface-high:   oklch(0.95 0.005 264);
+    --on-surface-mid:    oklch(0.78 0.008 264);
+    --on-surface-low:    oklch(0.58 0.008 264);
+    --on-surface-lowest: oklch(0.42 0.008 264);
+
+    --surface-primary-container:    oklch(from var(--color-brand) 0.25 0.08 h);
+    --on-surface-primary-container: oklch(from var(--color-brand) 0.85 0.06 h);
+  }
+}
+
+[data-theme="dark"] {
+  --surface-lowest:  oklch(0.10  0.008 264);
+  --surface-low:     oklch(0.13  0.010 264);
+  --surface-mid:     oklch(0.16  0.012 264);
+  --surface-high:    oklch(0.19  0.014 264);
+  --surface-highest: oklch(0.22  0.016 264);
+
+  --on-surface-high:   oklch(0.95 0.005 264);
+  --on-surface-mid:    oklch(0.78 0.008 264);
+  --on-surface-low:    oklch(0.58 0.008 264);
+  --on-surface-lowest: oklch(0.42 0.008 264);
+
+  --surface-primary-container:    oklch(from var(--color-brand) 0.25 0.08 h);
+  --on-surface-primary-container: oklch(from var(--color-brand) 0.85 0.06 h);
+}
+
+[data-theme="light"] {
+  --surface-lowest:  oklch(0.99  0.003 264);
+  --surface-low:     oklch(0.97  0.005 264);
+  --surface-mid:     oklch(0.95  0.007 264);
+  --surface-high:    oklch(0.93  0.009 264);
+  --surface-highest: oklch(0.91  0.011 264);
+
+  --on-surface-high:   oklch(0.15 0.012 264);
+  --on-surface-mid:    oklch(0.35 0.010 264);
+  --on-surface-low:    oklch(0.55 0.008 264);
+  --on-surface-lowest: oklch(0.70 0.006 264);
+
+  --surface-primary-container:    oklch(from var(--color-brand) 0.90 0.06 h);
+  --on-surface-primary-container: oklch(from var(--color-brand) 0.25 0.10 h);
+}

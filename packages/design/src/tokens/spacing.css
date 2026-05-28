@@ -1,0 +1,54 @@
+/*  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  @ag/design — Spacing Tokens
+ *  Fibonacci-based scale with semantic aliases
+ *  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* ── Fibonacci scale ───────────────────────────────────────────────── *
+   *  1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233                   */
+  --space-1:  1px;
+  --space-2:  1px;
+  --space-3:  2px;
+  --space-4:  3px;
+  --space-5:  5px;
+  --space-6:  8px;
+  --space-7:  13px;
+  --space-8:  21px;
+  --space-9:  34px;
+  --space-10: 55px;
+  --space-11: 89px;
+  --space-12: 144px;
+  --space-13: 233px;
+
+  /* ── Semantic aliases ──────────────────────────────────────────────── */
+  --space-xs:  var(--space-5);   /*  5px */
+  --space-sm:  var(--space-6);   /*  8px */
+  --space-md:  var(--space-7);   /* 13px */
+  --space-lg:  var(--space-8);   /* 21px */
+  --space-xl:  var(--space-9);   /* 34px */
+  --space-2xl: var(--space-10);  /* 55px */
+  --space-3xl: var(--space-11);  /* 89px */
+  --space-4xl: var(--space-12);  /* 144px */
+
+  /* ── Container padding ─────────────────────────────────────────────── */
+  --container-padding: clamp(var(--space-md), 5vw, var(--space-xl));
+
+  /* ── Section spacing ───────────────────────────────────────────────── */
+  --section-gap: clamp(var(--space-xl), 8vh, var(--space-12));
+
+  /* ── Component insets ──────────────────────────────────────────────── */
+  --inset-xs:  var(--space-5) var(--space-6);     /*  5px  8px */
+  --inset-sm:  var(--space-6) var(--space-7);     /*  8px 13px */
+  --inset-md:  var(--space-7) var(--space-8);     /* 13px 21px */
+  --inset-lg:  var(--space-8) var(--space-9);     /* 21px 34px */
+  --inset-xl:  var(--space-9) var(--space-10);    /* 34px 55px */
+
+  /* ── Border radius ─────────────────────────────────────────────────── */
+  --radius-xs:   var(--space-4);   /* 3px  */
+  --radius-sm:   var(--space-5);   /* 5px  */
+  --radius-md:   var(--space-6);   /* 8px  */
+  --radius-lg:   var(--space-7);   /* 13px */
+  --radius-xl:   var(--space-8);   /* 21px */
+  --radius-2xl:  var(--space-9);   /* 34px */
+  --radius-full: 9999px;
+}

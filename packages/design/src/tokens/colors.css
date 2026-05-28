@@ -1,0 +1,121 @@
+/*  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  @ag/design — Color Tokens
+ *  OKLCH palette system with CSS Relative Color Syntax
+ *  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* ── Brand seed ────────────────────────────────────────────────────────── */
+  --color-brand: oklch(0.65 0.22 264);          /* vivid blue-violet */
+  --color-brand-l: 0.65;
+  --color-brand-c: 0.22;
+  --color-brand-h: 264;
+
+  /* ── Primary scale (derived from brand via relative color syntax) ────── */
+  --color-primary:         oklch(from var(--color-brand) l c h);
+  --color-primary-lighter: oklch(from var(--color-brand) calc(l + 0.15) calc(c - 0.04) h);
+  --color-primary-darker:  oklch(from var(--color-brand) calc(l - 0.15) calc(c + 0.02) h);
+  --color-primary-muted:   oklch(from var(--color-brand) l calc(c * 0.35) h);
+
+  /* ── Complementary (hue + 180°) ────────────────────────────────────── */
+  --color-complement: oklch(from var(--color-brand) l c calc(h + 180));
+
+  /* ── Analogous (hue ± 30°) ─────────────────────────────────────────── */
+  --color-analogous-1: oklch(from var(--color-brand) l c calc(h + 30));
+  --color-analogous-2: oklch(from var(--color-brand) l c calc(h - 30));
+
+  /* ── Neutral scale — tinted with brand hue (never pure gray) ────────── */
+  --color-neutral-50:  oklch(0.985 0.005 var(--color-brand-h));
+  --color-neutral-100: oklch(0.96  0.005 var(--color-brand-h));
+  --color-neutral-200: oklch(0.90  0.008 var(--color-brand-h));
+  --color-neutral-300: oklch(0.82  0.008 var(--color-brand-h));
+  --color-neutral-400: oklch(0.68  0.010 var(--color-brand-h));
+  --color-neutral-500: oklch(0.55  0.012 var(--color-brand-h));
+  --color-neutral-600: oklch(0.44  0.012 var(--color-brand-h));
+  --color-neutral-700: oklch(0.35  0.012 var(--color-brand-h));
+  --color-neutral-800: oklch(0.25  0.012 var(--color-brand-h));
+  --color-neutral-900: oklch(0.18  0.014 var(--color-brand-h));
+  --color-neutral-950: oklch(0.12  0.014 var(--color-brand-h));
+
+  /* ── Hover / active via color-mix() ─────────────────────────────────── */
+  --color-primary-hover:  color-mix(in oklch, var(--color-primary) 85%, white);
+  --color-primary-active: color-mix(in oklch, var(--color-primary) 80%, black);
+
+  /* ── Semantic — Light mode ──────────────────────────────────────────── */
+  --color-surface:      var(--color-neutral-50);
+  --color-on-surface:   var(--color-neutral-900);
+  --color-accent:       var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+  --color-error:        oklch(0.58 0.22 27);
+  --color-error-light:  oklch(0.72 0.16 27);
+  --color-success:      oklch(0.62 0.19 145);
+  --color-warning:      oklch(0.75 0.17 75);
+  --color-info:         oklch(0.62 0.15 240);
+
+  /* ── Inverse / overlay helpers ──────────────────────────────────────── */
+  --color-inverse-surface:    var(--color-neutral-900);
+  --color-inverse-on-surface: var(--color-neutral-100);
+  --color-scrim:              oklch(0 0 0 / 0.45);
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface:      var(--color-neutral-950);
+    --color-on-surface:   var(--color-neutral-100);
+    --color-accent:       oklch(from var(--color-brand) calc(l + 0.10) c h);
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 85%, white);
+
+    --color-error:        oklch(0.72 0.18 27);
+    --color-error-light:  oklch(0.82 0.12 27);
+    --color-success:      oklch(0.74 0.16 145);
+    --color-warning:      oklch(0.82 0.14 75);
+    --color-info:         oklch(0.74 0.12 240);
+
+    --color-inverse-surface:    var(--color-neutral-100);
+    --color-inverse-on-surface: var(--color-neutral-900);
+    --color-scrim:              oklch(0 0 0 / 0.65);
+  }
+}
+
+/* ── Explicit theme attributes (overrides OS preference) ─────────────── */
+[data-theme="dark"] {
+  --color-surface:      var(--color-neutral-950);
+  --color-on-surface:   var(--color-neutral-100);
+  --color-accent:       oklch(from var(--color-brand) calc(l + 0.10) c h);
+  --color-accent-hover: color-mix(in oklch, var(--color-accent) 85%, white);
+
+  --color-error:        oklch(0.72 0.18 27);
+  --color-success:      oklch(0.74 0.16 145);
+  --color-warning:      oklch(0.82 0.14 75);
+  --color-info:         oklch(0.74 0.12 240);
+
+  --color-inverse-surface:    var(--color-neutral-100);
+  --color-inverse-on-surface: var(--color-neutral-900);
+  --color-scrim:              oklch(0 0 0 / 0.65);
+}
+
+[data-theme="light"] {
+  --color-surface:      var(--color-neutral-50);
+  --color-on-surface:   var(--color-neutral-900);
+  --color-accent:       var(--color-primary);
+  --color-accent-hover: var(--color-primary-hover);
+
+  --color-error:        oklch(0.58 0.22 27);
+  --color-success:      oklch(0.62 0.19 145);
+  --color-warning:      oklch(0.75 0.17 75);
+  --color-info:         oklch(0.62 0.15 240);
+
+  --color-inverse-surface:    var(--color-neutral-900);
+  --color-inverse-on-surface: var(--color-neutral-100);
+  --color-scrim:              oklch(0 0 0 / 0.45);
+}
+
+/* ── Display P3 wide-gamut overrides ─────────────────────────────────── */
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --color-brand:       color(display-p3 0.33 0.24 0.93);
+    --color-error:       color(display-p3 0.85 0.22 0.18);
+    --color-success:     color(display-p3 0.20 0.72 0.35);
+    --color-warning:     color(display-p3 0.90 0.68 0.10);
+  }
+}
